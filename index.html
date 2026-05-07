@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REAL_FANTASY_SENSI // X-INJECTOR</title>
+    <style>
+        :root { --neon-vermelho: #ff0000; --branco: #ffffff; --bg: #000; --glow: 0 0 15px rgba(255, 0, 0, 0.7); }
+        
+        body { background: var(--bg); color: var(--branco); font-family: 'Courier New', Courier, monospace; margin: 0; padding: 20px; display: flex; justify-content: center; }
+        
+        .container { 
+            width: 100%; max-width: 420px; border: 1px solid #1a1a1a; padding: 25px; border-radius: 5px; 
+            background: linear-gradient(180deg, #0d0d0d 0%, #000 100%);
+            box-shadow: 0 0 50px #000, inset 0 0 10px #111; position: relative;
+        }
+
+        .header { text-align: center; margin-bottom: 25px; border-bottom: 2px solid var(--neon-vermelho); padding-bottom: 15px; }
+        .header h1 { font-size: 22px; letter-spacing: 5px; color: var(--neon-vermelho); font-weight: 900; margin: 0; text-shadow: var(--glow); }
+        .sys-status { font-size: 9px; color: #00ff00; margin-top: 8px; text-transform: uppercase; letter-spacing: 2px; }
+
+        label { font-size: 9px; color: var(--neon-vermelho); font-weight: 900; display: block; margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 2px; }
+        
+        input { 
+            background: #050505; border: 1px solid #222; padding: 12px; border-radius: 0; color: var(--branco); 
+            outline: none; font-size: 12px; width: 100%; box-sizing: border-box; font-family: monospace;
+        }
+        input:focus { border-color: var(--neon-vermelho); box-shadow: var(--glow); }
+
+        .grid-opts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .grid-2 { grid-template-columns: 1fr 1fr; }
+        .btn-opt { background: #0a0a0a; border: 1px solid #333; color: #444; padding: 12px 2px; border-radius: 0; cursor: pointer; font-size: 10px; font-weight: bold; text-align: center; transition: 0.3s; }
+        .btn-opt.active { border-color: var(--neon-vermelho); color: var(--branco); box-shadow: var(--glow); background: #1a0000; }
+
+        .btn-inject { 
+            width: 100%; background: transparent; border: 1px solid var(--neon-vermelho); color: var(--neon-vermelho); 
+            padding: 20px; font-weight: 900; font-size: 14px; margin-top: 30px; cursor: pointer; 
+            text-transform: uppercase; transition: 0.3s; letter-spacing: 5px;
+        }
+        .btn-inject:hover { background: var(--neon-vermelho); color: #000; box-shadow: var(--glow); }
+
+        #log-window { display: none; background: #000; padding: 15px; border: 1px solid #111; font-size: 10px; color: #00ff00; margin-top: 20px; height: 100px; overflow: hidden; border-left: 2px solid #00ff00; }
+
+        /* RESULTADO COM BRANCO E NEON */
+        #resultado { display: none; margin-top: 30px; border: 1px solid var(--neon-vermelho); padding: 25px; background: #050505; box-shadow: var(--glow); }
+        .res-header { text-align: center; font-size: 10px; color: var(--neon-vermelho); margin-bottom: 25px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; }
+        
+        .stat-line { margin-bottom: 20px; }
+        .stat-info { display: flex; justify-content: space-between; font-size: 11px; color: var(--branco); margin-bottom: 8px; font-weight: 900; text-transform: uppercase; }
+        .bar-bg { height: 4px; background: #1a1a1a; }
+        .bar-fill { height: 100%; background: var(--branco); box-shadow: 0 0 15px var(--branco); width: 0%; transition: 2s cubic-bezier(0.19, 1, 0.22, 1); }
+
+        .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 25px; }
+        .data-card { background: #000; border: 1px solid #1a1a1a; padding: 15px; text-align: center; }
+        .data-val { font-size: 26px; font-weight: 900; color: var(--branco); text-shadow: 0 0 10px var(--branco); display: block; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>REAL_FANTASY_SENSI</h1>
+        <div class="sys-status">● BYPASS_SECURITY: ON // X-INJECTOR</div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div><label>> marca</label><input type="text" id="marca" placeholder="SAMSUNG"></div>
+        <div><label>> modelo</label><input type="text" id="modelo" placeholder="GALAXY A03"></div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div><label>> dpi</label><input type="number" id="dpi" placeholder="411"></div>
+        <div><label>> famoso</label><input type="text" id="famoso" placeholder="MARECHAL"></div>
+    </div>
+
+    <label>> velocidade</label>
+    <div class="grid-opts">
+        <div class="btn-opt active" onclick="select(this, 'vel')">ALTA</div>
+        <div class="btn-opt" onclick="select(this, 'vel')">MÉDIA</div>
+        <div class="btn-opt" onclick="select(this, 'vel')">BAIXA</div>
+    </div>
+
+    <label>> modo sensi</label>
+    <div class="grid-opts grid-2">
+        <div class="btn-opt" onclick="select(this, 'modo')">NORMAL</div>
+        <div class="btn-opt active" onclick="select(this, 'modo')">ESPECIAL</div>
+    </div>
+
+    <button class="btn-inject" onclick="injetarSensi()">GERAR SENSI</button>
+
+    <div id="log-window"></div>
+
+    <div id="resultado">
+        <div class="res-header">[ DATABASE_INJECTED: FULL_RED ]</div>
+        <div id="display-sensis"></div>
+
+        <div class="data-grid">
+            <div class="data-card">
+                <span style="font-size:8px;color:var(--neon-vermelho);font-weight:900;">BOTÃO_TIRO</span>
+                <span id="res-btn" class="data-val">--</span>
+            </div>
+            <div class="data-card">
+                <span style="font-size:8px;color:var(--neon-vermelho);font-weight:900;">DPI_SISTEMA</span>
+                <span id="res-dpi" class="data-val">--</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let configs = { vel: 'ALTA', modo: 'ESPECIAL' };
+
+    function select(el, group) {
+        el.parentElement.querySelectorAll('.btn-opt').forEach(b => b.classList.remove('active'));
+        el.classList.add('active');
+        configs[group] = el.innerText;
+    }
+
+    function injetarSensi() {
+        if(!document.getElementById('marca').value) return alert("SYSTEM_ERROR: NO_DATA");
+        const log = document.getElementById('log-window');
+        const btn = document.querySelector('.btn-inject');
+        btn.style.display = 'none';
+        log.style.display = 'block';
+
+        const logs = [
+            "> Localizando arquivos do jogo...",
+            "> Aplicando Bypass v10...",
+            configs.modo === 'ESPECIAL' ? "> Injetando DATABASE_REAL_FANTASY..." : "> Ajustando Sensi Normal...",
+            "> Otimizando registro de pixels cabeça...",
+            "> SUCESSO: Calibragem aplicada!"
+        ];
+
+        let i = 0;
+        let interval = setInterval(() => {
+            if(i < logs.length) { log.innerHTML += logs[i] + "<br>"; i++; } 
+            else { clearInterval(interval); mostrarSensi(); }
+        }, 600);
+    }
+
+    function mostrarSensi() {
+        document.getElementById('log-window').style.display = 'none';
+        document.getElementById('resultado').style.display = 'block';
+        
+        const m = document.getElementById('marca').value.toUpperCase();
+        const mod = document.getElementById('modelo').value.toUpperCase();
+        const d = document.getElementById('dpi').value || "411";
+        
+        let seed = 0;
+        let sStr = m + mod + d + configs.vel + configs.modo;
+        for (let j = 0; j < sStr.length; j++) { seed += sStr.charCodeAt(j) * (j + 1); }
+
+        let min, max;
+        if(configs.vel === 'ALTA') { min = 150; max = 200; }
+        else if(configs.vel === 'MÉDIA') { min = 110; max = 170; }
+        else { min = 100; max = 150; }
+
+        const sensis = ["AIMLOCK_GEN", "RED_DOT_FIX", "TRACK_2X", "HEAD_4X"];
+        const display = document.getElementById('display-sensis');
+        display.innerHTML = "";
+
+        sensis.forEach((nome, index) => {
+            let val = configs.modo === 'ESPECIAL' ? max - (seed % 10) : min + (seed % 40);
+            if(val > 200) val = 200;
+
+            display.innerHTML += `
+                <div class="stat-line">
+                    <div class="stat-info"><span>${nome}</span><span>${val}</span></div>
+                    <div class="bar-bg"><div class="bar-fill" style="width:${(val/200)*100}%"></div></div>
+                </div>`;
+        });
+
+        document.getElementById('res-btn').innerText = (40 + (seed % 12)) + "%";
+        document.getElementById('res-dpi').innerText = Math.floor(configs.modo === 'ESPECIAL' ? 600 + (seed % 300) : 411 + (seed % 100));
+        document.getElementById('resultado').scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
+
